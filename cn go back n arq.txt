@@ -1,0 +1,48 @@
+
+#include <stdio.h>
+
+int main()
+{
+    int n, w, i, lost;
+
+    printf("Enter number of frames: ");
+    scanf("%d", &n);
+
+    printf("Enter window size: ");
+    scanf("%d", &w);
+
+    printf("Enter frame number to simulate loss: ");
+    scanf("%d", &lost);
+
+    printf("\n--- Go-Back-N ARQ ---\n");
+
+    i = 1;
+
+    while (i <= n)
+    {
+        printf("\nSending window:\n");
+
+        for (int j = i; j < i + w && j <= n; j++)
+        {
+            printf("Sending Frame %d\n", j);
+        }
+
+        if (i <= lost && lost < i + w)
+        {
+            printf("Frame %d lost!\n", lost);
+            printf("Receiver rejects later frames.\n");
+            printf("Go back and retransmit from Frame %d\n", lost);
+            i = lost;
+            lost = -1;
+        }
+        else
+        {
+            printf("All frames acknowledged.\n");
+            i = i + w;
+        }
+    }
+
+    printf("\nAll frames transmitted successfully.\n");
+
+    return 0;
+}
