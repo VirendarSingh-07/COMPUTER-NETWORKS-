@@ -1,0 +1,48 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+    int n, i = 1, seq = 0;
+    int status;
+
+    srand(time(0));
+
+    printf("STOP AND WAIT ARQ PROTOCOL\n");
+
+    printf("Enter number of frames: ");
+    scanf("%d", &n);
+
+    while (i <= n)
+    {
+        printf("\nSending Frame %d (Seq=%d)\n", i, seq);
+
+        status = rand() % 3;
+
+        if (status == 0)
+        {
+            printf("Frame %d lost!\n", i);
+            printf("Timeout! Retransmitting...\n");
+        }
+        else if (status == 1)
+        {
+            printf("Frame %d received.\n", i);
+            printf("ACK lost!\n");
+            printf("Timeout! Retransmitting...\n");
+        }
+        else
+        {
+            printf("Frame %d received successfully.\n", i);
+            printf("ACK %d received.\n", seq);
+
+            i++;
+            seq = 1 - seq;
+        }
+    }
+
+    printf("\nAll frames transmitted successfully!\n");
+
+    return 0;
+}
