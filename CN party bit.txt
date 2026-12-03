@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+int main()
+{
+    int data[20], n, i, count = 0, parity;
+
+    printf("Enter number of bits: ");
+    scanf("%d", &n);
+
+    printf("Enter data bits (0 or 1):\n");
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &data[i]);
+
+        if (data[i] == 1)
+            count++;
+    }
+
+    parity = count % 2;
+
+    printf("\nNumber of 1s = %d", count);
+
+    printf("\nEven parity bit = %d", parity);
+
+    printf("\nTransmitted data: ");
+
+    for (i = 0; i < n; i++)
+        printf("%d", data[i]);
+
+    printf("%d", parity);
+
+    printf("\n\nEnter received data bits including parity:\n");
+
+    count = 0;
+
+    for (i = 0; i <= n; i++)
+    {
+        scanf("%d", &data[i]);
+
+        if (data[i] == 1)
+            count++;
+    }
+
+    if (count % 2 == 0)
+        printf("No error detected.");
+    else
+        printf("Error detected!");
+
+    return 0;
+}
